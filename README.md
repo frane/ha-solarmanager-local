@@ -24,7 +24,7 @@ The local API is off by default. You switch it on in the **web platform**, not i
 
 1. Open the web platform and log in with the same account as in the app.
    - thermondo smart: [smart.thermondo.de](https://smart.thermondo.de)
-   - Solar Manager: the Solar Manager web app
+   - Solar Manager: [web.solar-manager.ch](https://web.solar-manager.ch)
 2. Click the **gear icon** (*Settings*) → **Local API**.
 3. Switch it on and choose **HTTP**, **HTTPS** or both.
 4. Optional, recommended: create an **API key**. It is sent as `X-API-Key` header; without a key, anyone in your network can read the data.

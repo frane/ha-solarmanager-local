@@ -24,7 +24,7 @@ Die lokale API ist ab Werk aus. Eingeschaltet wird sie in der **Web-Plattform**,
 
 1. Web-Plattform öffnen und mit demselben Konto wie in der App anmelden.
    - thermondo smart: [smart.thermondo.de](https://smart.thermondo.de)
-   - Solar Manager: die Web-App von Solar Manager
+   - Solar Manager: [web.solar-manager.ch](https://web.solar-manager.ch)
 2. Auf das **Zahnrad** (*Einstellungen*) → **Lokale API** klicken.
 3. Einschalten und **HTTP**, **HTTPS** oder beides wählen.
 4. Optional, empfohlen: einen **API-Schlüssel** anlegen. Er wird als Header `X-API-Key` mitgeschickt; ohne Schlüssel kann jeder in deinem Netz die Daten lesen.
