@@ -1,0 +1,147 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Solar Manager (local)",
+        "description": "Adresse des Gateways (Solar Manager, thermondo smart). Zuerst die lokale API einschalten: Web-Plattform → Einstellungen → Lokale API.",
+        "data": {
+          "host": "Host",
+          "api_key": "API-Schlüssel",
+          "ssl": "HTTPS"
+        },
+        "data_description": {
+          "api_key": "Nur falls in den Einstellungen der lokalen API einer gesetzt ist",
+          "ssl": "HTTPS nutzen, wenn es in den Einstellungen der lokalen API an ist (das Zertifikat des Gateways wird nicht geprüft)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Gateway nicht erreichbar. Ist die lokale API an, mit HTTP oder HTTPS wie hier gewählt?",
+      "invalid_auth": "Das Gateway lehnt den API-Schlüssel ab"
+    },
+    "abort": {
+      "already_configured": "Dieses Gateway ist schon eingerichtet"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "consumption": {
+        "name": "Verbrauch"
+      },
+      "production": {
+        "name": "Produktion"
+      },
+      "battery_charging": {
+        "name": "Batterie lädt"
+      },
+      "battery_discharging": {
+        "name": "Batterie entlädt"
+      },
+      "soc": {
+        "name": "Ladezustand"
+      },
+      "power": {
+        "name": "Leistung"
+      },
+      "energy_import": {
+        "name": "Energie bezogen"
+      },
+      "energy_export": {
+        "name": "Energie abgegeben"
+      },
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "operation_state": {
+        "name": "Betriebszustand"
+      },
+      "switch_state": {
+        "name": "Schaltzustand"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "mode": {
+        "name": "Modus"
+      },
+      "mode_carcharging": {
+        "name": "Modus",
+        "state": {
+          "always": "Immer laden",
+          "solar": "Nur Solar",
+          "solar_tariff": "Solar & Tarif",
+          "never": "Nie laden",
+          "constant_current": "Konstanter Strom",
+          "minimum_solar": "Minimal & Solar",
+          "target_energy": "Ladeziel (kWh)",
+          "target_soc": "Ladeziel (SoC)",
+          "aria": "Aria"
+        }
+      },
+      "mode_battery": {
+        "name": "Modus",
+        "state": {
+          "standard": "Standard",
+          "eco": "Eco",
+          "peak_shaving": "Peak-Shaving",
+          "manual": "Manuell",
+          "tariff": "Tarif-optimiert",
+          "standard_active": "Standard (aktiv)",
+          "ai": "KI-Optimierung"
+        }
+      },
+      "mode_heatpump": {
+        "name": "Modus",
+        "state": {
+          "none": "Kein Modus",
+          "on": "Ein",
+          "off": "Aus",
+          "solar": "Nur Solar",
+          "solar_tariff": "Solar & Tarif",
+          "no_control": "Keine Steuerung",
+          "normal": "Normalbetrieb",
+          "oem": "Hersteller",
+          "ai": "KI-Optimierung"
+        }
+      },
+      "mode_waterheater": {
+        "name": "Modus",
+        "state": {
+          "on": "Ein",
+          "off": "Aus",
+          "solar": "Nur Solar",
+          "solar_tariff": "Solar & Tarif",
+          "no_control": "Keine Steuerung",
+          "eco": "Eco",
+          "ai": "KI-Optimierung"
+        }
+      },
+      "mode_switch": {
+        "name": "Modus",
+        "state": {
+          "none": "Kein Modus",
+          "on": "Ein",
+          "off": "Aus",
+          "solar": "Nur Solar",
+          "solar_tariff": "Solar & Tarif",
+          "no_control": "Keine Steuerung"
+        }
+      },
+      "mode_smartplug": {
+        "name": "Modus",
+        "state": {
+          "on": "Ein",
+          "off": "Aus",
+          "solar": "Nur Solar",
+          "solar_tariff": "Solar & Tarif",
+          "no_control": "Keine Steuerung"
+        }
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Verbunden"
+      }
+    }
+  }
+}
