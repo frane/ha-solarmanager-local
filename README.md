@@ -4,6 +4,8 @@
 
 Reads a [Solar Manager](https://www.solarmanager.ch) gateway over its **local API**, without the cloud. Works with gateways sold under other names too, such as **thermondo smart**.
 
+Prefer the cloud, with your solarmanager.ch login? Use [ha-solarmanager-ch](https://github.com/goir/ha-solarmanager-ch).
+
 ## What you get
 
 - **System:** consumption, production, battery charging/discharging, battery state of charge, firmware
