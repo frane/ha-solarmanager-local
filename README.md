@@ -18,9 +18,32 @@ Read only: the local API cannot control anything.
 
 ## Setup
 
-1. Switch on the local API: web platform of your gateway → *Settings* → *Local API*. Choose HTTP and/or HTTPS, optionally set an API key. (thermondo smart: [smart.thermondo.de](https://smart.thermondo.de), not the app.)
-2. Add this repository to HACS / the Marketplace as a custom repository (category *Integration*) and install *Solar Manager (local)*. Restart Home Assistant.
-3. *Settings → Devices & services → Add integration → Solar Manager (local)*: IP address of the gateway, API key, HTTPS on or off.
+### 1. Switch on the local API on the gateway
+
+The local API is off by default. You switch it on in the **web platform**, not in the mobile app (the app has no such setting).
+
+1. Open the web platform and log in with the same account as in the app.
+   - thermondo smart: [smart.thermondo.de](https://smart.thermondo.de)
+   - Solar Manager: the Solar Manager web app
+2. Click the **gear icon** (*Settings*) → **Local API**.
+3. Switch it on and choose **HTTP**, **HTTPS** or both.
+4. Optional, recommended: create an **API key**. It is sent as `X-API-Key` header; without a key, anyone in your network can read the data.
+5. Save.
+
+You also need the gateway's **IP address** in your network, e.g. from your router's device list. Give it a fixed address there so it does not change.
+
+Check that it works (replace IP and key):
+
+```sh
+curl -k -H "X-API-Key: YOUR_KEY" https://192.168.1.50/v2/point
+```
+
+This returns the current values as JSON. thermondo documents the local API in [this PDF](https://media.thermondo.de/media/documents/THEMS-Thermondo_smart_API.pdf); it offers no support for it.
+
+### 2. Install the integration
+
+1. Add this repository to HACS / the Marketplace as a custom repository (category *Integration*) and install *Solar Manager (local)*. Restart Home Assistant.
+2. *Settings → Devices & services → Add integration → Solar Manager (local)*: IP address of the gateway, API key, HTTPS on or off.
 
 The gateway's HTTPS certificate is self-signed, so it is not checked.
 

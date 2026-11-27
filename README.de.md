@@ -18,9 +18,32 @@ Nur lesend: Über die lokale API lässt sich nichts steuern.
 
 ## Einrichtung
 
-1. Lokale API einschalten: Web-Plattform deines Gateways → *Einstellungen* → *Lokale API*. HTTP und/oder HTTPS wählen, optional einen API-Schlüssel setzen. (thermondo smart: [smart.thermondo.de](https://smart.thermondo.de), nicht die App.)
-2. Dieses Repository in HACS / im Marketplace als benutzerdefiniertes Repository hinzufügen (Kategorie *Integration*) und *Solar Manager (local)* installieren. Home Assistant neu starten.
-3. *Einstellungen → Geräte & Dienste → Integration hinzufügen → Solar Manager (local)*: IP-Adresse des Gateways, API-Schlüssel, HTTPS an oder aus.
+### 1. Lokale API am Gateway einschalten
+
+Die lokale API ist ab Werk aus. Eingeschaltet wird sie in der **Web-Plattform**, nicht in der App (dort gibt es die Einstellung nicht).
+
+1. Web-Plattform öffnen und mit demselben Konto wie in der App anmelden.
+   - thermondo smart: [smart.thermondo.de](https://smart.thermondo.de)
+   - Solar Manager: die Web-App von Solar Manager
+2. Auf das **Zahnrad** (*Einstellungen*) → **Lokale API** klicken.
+3. Einschalten und **HTTP**, **HTTPS** oder beides wählen.
+4. Optional, empfohlen: einen **API-Schlüssel** anlegen. Er wird als Header `X-API-Key` mitgeschickt; ohne Schlüssel kann jeder in deinem Netz die Daten lesen.
+5. Speichern.
+
+Außerdem brauchst du die **IP-Adresse** des Gateways in deinem Netz, z. B. aus der Geräteliste deines Routers. Am besten dort eine feste Adresse vergeben, damit sie sich nicht ändert.
+
+Prüfen, ob es klappt (IP und Schlüssel ersetzen):
+
+```sh
+curl -k -H "X-API-Key: DEIN_SCHLÜSSEL" https://192.168.1.50/v2/point
+```
+
+Das liefert die aktuellen Werte als JSON. thermondo beschreibt die lokale API in [diesem PDF](https://media.thermondo.de/media/documents/THEMS-Thermondo_smart_API.pdf); Support dafür gibt es nicht.
+
+### 2. Integration installieren
+
+1. Dieses Repository in HACS / im Marketplace als benutzerdefiniertes Repository hinzufügen (Kategorie *Integration*) und *Solar Manager (local)* installieren. Home Assistant neu starten.
+2. *Einstellungen → Geräte & Dienste → Integration hinzufügen → Solar Manager (local)*: IP-Adresse des Gateways, API-Schlüssel, HTTPS an oder aus.
 
 Das HTTPS-Zertifikat des Gateways ist selbst ausgestellt und wird deshalb nicht geprüft.
 
