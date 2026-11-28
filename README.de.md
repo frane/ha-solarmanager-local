@@ -1,56 +1,62 @@
 # Solar Manager (lokal) für Home Assistant
 
-[English](README.md)
+[English](README.md) | **Deutsch**
 
-Liest ein [Solar-Manager](https://www.solarmanager.ch)-Gateway über seine **lokale API**, ohne Cloud. Funktioniert auch mit Gateways, die unter anderem Namen verkauft werden, etwa **thermondo smart**.
+Dein **Solar-Manager**-Gateway in Home Assistant, lokal, ohne Cloud. Funktioniert auch mit Gateways, die unter anderem Namen verkauft werden, etwa **thermondo smart**.
 
-Lieber über die Cloud, mit deinem solarmanager.ch-Login? Dafür gibt es [ha-solarmanager-ch](https://github.com/goir/ha-solarmanager-ch).
+[![Home Assistant öffnen und dieses Repository in HACS anzeigen.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=frane&repository=ha-solarmanager-local&category=integration)
 
 ## Was du bekommst
 
-- **System:** Verbrauch, Produktion, Batterie lädt/entlädt, Ladezustand der Batterie, Firmware
-- **Je Gerät**, das das Gateway verwaltet (Wärmepumpe, Wechselrichter, Batterie, Zähler, Wallbox, Haushaltsgeräte), soweit das Gateway es meldet:
-  - Leistung, bezogene/abgegebene Energie (für das Energie-Dashboard), Ladezustand, Temperatur
-  - der Modus, in dem das Gateway es betreibt, z. B. der Lademodus der Wallbox (*Solar & Tarif*, *Immer laden*, …)
-  - **Verbunden:** ob das Gateway das Gerät erreicht
+| | Entitäten |
+|---|---|
+| **Gateway** | Verbrauch, Produktion, Batterie lädt, Batterie entlädt, Ladezustand der Batterie, Firmware |
+| **Jedes Gerät** des Gateways: Wärmepumpe, Wechselrichter, Batterie, Zähler, Wallbox, Haushaltsgeräte | Leistung, bezogene und abgegebene Energie (für das Energie-Dashboard), Ladezustand, Temperatur, soweit das Gerät sie meldet |
+| | **Modus**, in dem das Gateway das Gerät betreibt, z. B. *Solar & Tarif* oder *Immer laden* bei der Wallbox |
+| | **Verbunden:** ob das Gateway das Gerät erreicht |
 
-Nur lesend: Über die lokale API lässt sich nichts steuern.
+Nur lesend: Über die lokale API lässt sich nichts steuern. Die Werte werden alle 10 Sekunden aktualisiert.
+
+Getestet mit thermondo smart (Hardware SM1_3, Firmware 4.0.23).
+
+Lieber über die Cloud, mit deinem solarmanager.ch-Login? Dafür gibt es [ha-solarmanager-ch](https://github.com/goir/ha-solarmanager-ch).
+
+## Installation
+
+1. In Home Assistant: **HACS** → ⋮ → **Benutzerdefinierte Repositories** → `https://github.com/frane/ha-solarmanager-local`, Typ **Integration**. Oder über den Button oben.
+2. **Solar Manager (local)** suchen → **Herunterladen**.
+3. Home Assistant neu starten.
+
+<details><summary>Ohne HACS</summary>
+
+`custom_components/solarmanager_local` in den Ordner `custom_components` deiner Home-Assistant-Konfiguration kopieren und neu starten.
+</details>
 
 ## Einrichtung
 
-### 1. Lokale API am Gateway einschalten
+**Am Gateway** (einmalig). Die lokale API ist ab Werk aus. Eingeschaltet wird sie in der **Web-Plattform**, nicht in der App.
 
-Die lokale API ist ab Werk aus. Eingeschaltet wird sie in der **Web-Plattform**, nicht in der App (dort gibt es die Einstellung nicht).
-
-1. Web-Plattform öffnen und mit demselben Konto wie in der App anmelden.
+1. Mit demselben Konto wie in der App anmelden:
    - thermondo smart: [smart.thermondo.de](https://smart.thermondo.de)
    - Solar Manager: [web.solar-manager.ch](https://web.solar-manager.ch)
-2. Auf das **Zahnrad** (*Einstellungen*) → **Lokale API** klicken.
-3. Einschalten und **HTTP**, **HTTPS** oder beides wählen.
-4. Optional, empfohlen: einen **API-Schlüssel** anlegen. Er wird als Header `X-API-Key` mitgeschickt; ohne Schlüssel kann jeder in deinem Netz die Daten lesen.
-5. Speichern.
+2. **Zahnrad** (*Einstellungen*) → **Lokale API**: einschalten, mit **HTTP**, **HTTPS** oder beidem.
+3. Empfohlen: einen **API-Schlüssel** anlegen. Ohne Schlüssel kann jeder in deinem Netz die Daten lesen.
+4. Dem Gateway im Router eine feste IP-Adresse geben.
 
-Außerdem brauchst du die **IP-Adresse** des Gateways in deinem Netz, z. B. aus der Geräteliste deines Routers. Am besten dort eine feste Adresse vergeben, damit sie sich nicht ändert.
+**In Home Assistant:** *Einstellungen → Geräte & Dienste → Integration hinzufügen →* **Solar Manager (local)**. IP-Adresse des Gateways eintragen, den API-Schlüssel, falls du einen angelegt hast, und **HTTPS** einschalten, wenn es am Gateway an ist. Das Zertifikat des Gateways ist selbst ausgestellt und wird nicht geprüft.
 
-Prüfen, ob es klappt (IP und Schlüssel ersetzen):
+## Hilfe
 
-```sh
-curl -k -H "X-API-Key: DEIN_SCHLÜSSEL" https://192.168.1.50/v2/point
-```
+- **Gateway nicht erreichbar:** Die lokale API ist aus, oder HTTP/HTTPS in Home Assistant passt nicht zum Gateway. Test von einem Rechner im selben Netz:
 
-Das liefert die aktuellen Werte als JSON. thermondo beschreibt die lokale API in [diesem PDF](https://media.thermondo.de/media/documents/THEMS-Thermondo_smart_API.pdf); Support dafür gibt es nicht.
+  ```sh
+  curl -k -H "X-API-Key: DEIN_SCHLÜSSEL" https://<IP des Gateways>/v2/point
+  ```
 
-### 2. Integration installieren
+  Das liefert die aktuellen Werte als JSON.
+- **API-Schlüssel abgelehnt:** den Schlüssel so verwenden, wie er in den Einstellungen der lokalen API steht.
 
-1. Dieses Repository in HACS / im Marketplace als benutzerdefiniertes Repository hinzufügen (Kategorie *Integration*) und *Solar Manager (local)* installieren. Home Assistant neu starten.
-2. *Einstellungen → Geräte & Dienste → Integration hinzufügen → Solar Manager (local)*: IP-Adresse des Gateways, API-Schlüssel, HTTPS an oder aus.
-
-Das HTTPS-Zertifikat des Gateways ist selbst ausgestellt und wird deshalb nicht geprüft.
-
-## Hinweise
-
-- Für die lokale API dokumentiert sind die Systemwerte, `signal`, `power` und `soc`. Die Modus-Nummern sind dafür nicht dokumentiert; sie sind so zugeordnet, wie die Cloud-API von Solar Manager sie festlegt. *Betriebszustand* und *Schaltzustand* erscheinen als Zahl.
-- Die Werte werden alle 10 Sekunden aktualisiert.
+thermondo beschreibt die lokale API in [diesem PDF](https://media.thermondo.de/media/documents/THEMS-Thermondo_smart_API.pdf) und bietet dafür keinen Support. Die Modus-Nummern sind für die lokale API nicht dokumentiert; sie sind so zugeordnet, wie die Cloud-API von Solar Manager sie festlegt. *Betriebszustand* und *Schaltzustand* erscheinen als Zahl.
 
 ## Lizenz
 
