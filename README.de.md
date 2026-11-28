@@ -55,3 +55,7 @@ Das HTTPS-Zertifikat des Gateways ist selbst ausgestellt und wird deshalb nicht 
 ## Lizenz
 
 MIT
+
+---
+
+*Kein offizielles Projekt von Solar Manager oder thermondo. Solar Manager, thermondo und ihre Logos sind Marken ihrer jeweiligen Inhaber; das Logo dient nur dazu, die unterstützten Gateways zu kennzeichnen.*

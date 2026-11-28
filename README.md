@@ -55,3 +55,7 @@ The gateway's HTTPS certificate is self-signed, so it is not checked.
 ## License
 
 MIT
+
+---
+
+*Not affiliated with Solar Manager or thermondo. Solar Manager, thermondo and their logos are trademarks of their respective owners; the logo is used only to identify the supported gateways.*
