@@ -23,9 +23,13 @@ Lieber über die Cloud, mit deinem solarmanager.ch-Login? Dafür gibt es [ha-sol
 
 ## Installation
 
-1. In Home Assistant: **HACS** → ⋮ → **Benutzerdefinierte Repositories** → `https://github.com/frane/ha-solarmanager-local`, Typ **Integration**. Oder über den Button oben.
-2. **Solar Manager (local)** suchen → **Herunterladen**.
-3. Home Assistant neu starten.
+1. In Home Assistant: **HACS** → **Solar Manager (local)** suchen → **Herunterladen**. Oder über den Button oben.
+2. Home Assistant neu starten.
+
+<details><summary>In HACS nicht gefunden?</summary>
+
+Als benutzerdefiniertes Repository hinzufügen: **HACS** → ⋮ → **Benutzerdefinierte Repositories** → `https://github.com/frane/ha-solarmanager-local`, Typ **Integration**. Dann weiter mit Schritt 1.
+</details>
 
 <details><summary>Ohne HACS</summary>
 
